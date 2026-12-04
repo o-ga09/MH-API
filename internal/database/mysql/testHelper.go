@@ -54,7 +54,13 @@ func migrationTestData() {
 		Dir: "../../../db/migrations",
 	}
 
-	dsn := os.Getenv("DATABASE_URL")
+	// マイグレーションには CREATE USER / GRANT などの権限が要るので、アプリ用ユーザー（mh-api）ではなく
+	// 管理者（compose.yml の MYSQL_ROOT_PASSWORD）で流す。テーブルは同じ DB（ci）に作られ、mh-api から使える。
+	// 別の接続先を使う場合は TEST_MIGRATION_DATABASE_URL で上書きする。
+	dsn := os.Getenv("TEST_MIGRATION_DATABASE_URL")
+	if dsn == "" {
+		dsn = "root:pass@tcp(127.0.0.1:3306)/ci?charset=utf8&parseTime=True&loc=Local"
+	}
 	db, err := sql.Open("mysql", dsn)
 	if err != nil {
 		log.Fatal(err)
