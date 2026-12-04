@@ -222,13 +222,13 @@ func CreateSQL(m []Monster) ([]string, []string, []string, []string, []string) {
 }
 
 func ReadJsonFile(filePath string) ([]map[string]interface{}, error) {
-	f, err := os.Open(filePath)
+	f, err := os.Open(filePath) // #nosec G304 -- developer-only local CLI tool reading local data file
 	if err != nil {
 		return nil, err
 	}
 	defer f.Close()
 
-	bytes, err := os.ReadFile(filePath)
+	bytes, err := os.ReadFile(filePath) // #nosec G304 -- developer-only local CLI tool reading local data file
 	if err != nil {
 		return nil, err
 	}
@@ -364,7 +364,7 @@ type MonsterTable struct {
 // parseHTMLFile parses the HTML file and extracts data into a generic struct
 func parseHTMLFile[T any](filePath string, tableName string) ([]T, error) {
 	// Open the HTML file
-	file, err := os.Open(filePath)
+	file, err := os.Open(filePath) // #nosec G304 -- developer-only local CLI tool reading local HTML file
 	if err != nil {
 		return nil, fmt.Errorf("failed to open file: %w", err)
 	}

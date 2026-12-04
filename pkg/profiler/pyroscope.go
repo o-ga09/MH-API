@@ -23,10 +23,17 @@ func StartPyroscope(cfg *config.Config, appName string) func() {
 	runtime.SetMutexProfileFraction(5)
 	runtime.SetBlockProfileRate(5)
 
+	var httpHeaders map[string]string
+	if cfg.PyroscopeAPIKey != "" {
+		httpHeaders = map[string]string{
+			"Authorization": "Bearer " + cfg.PyroscopeAPIKey,
+		}
+	}
+
 	p, err := pyroscope.Start(pyroscope.Config{
 		ApplicationName: appName,
 		ServerAddress:   cfg.PyroscopeServerAddress,
-		AuthToken:       cfg.PyroscopeAPIKey,
+		HTTPHeaders:     httpHeaders,
 		Logger:          pyroscope.StandardLogger,
 		ProfileTypes: []pyroscope.ProfileType{
 			pyroscope.ProfileCPU,
