@@ -1,5 +1,5 @@
 #API用コンテナに含めるバイナリを作成するコンテナ
-FROM golang:1.25.4-alpine3.22 as deploy-builder
+FROM golang:1.27.3-alpine3.23 as deploy-builder
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ COPY . .
 RUN go build -trimpath -ldflags "-w -s" -o main ./cmd/api/main.go
 
 #マイグレーション用バイナリを作成するコンテナ
-FROM golang:1.25.4-alpine3.22 as deploy-migration-builder
+FROM golang:1.27.3-alpine3.23 as deploy-migration-builder
 
 WORKDIR /app
 
@@ -21,7 +21,7 @@ COPY . .
 RUN go build -trimpath -ldflags "-w -s" -o migrate ./cmd/migration/main.go
 
 #バッチ用コンテナに含めるバイナリを作成するコンテナ
-FROM golang:1.25.4-alpine3.22 as deploy-batch-builder
+FROM golang:1.27.3-alpine3.23 as deploy-batch-builder
 
 WORKDIR /app
 
@@ -32,7 +32,7 @@ COPY . .
 RUN go build -trimpath -ldflags "-w -s" -o main ./cmd/batch/main.go
 
 #MCP用コンテナに含めるバイナリを作成するコンテナ
-FROM golang:1.25.4-alpine3.22 as deploy-mcp-builder
+FROM golang:1.27.3-alpine3.23 as deploy-mcp-builder
 
 WORKDIR /app
 
@@ -43,7 +43,7 @@ COPY . .
 RUN go build -trimpath -ldflags "-w -s" -o main ./cmd/mcp/main.go
 
 #Agent用コンテナに含めるバイナリを作成するコンテナ
-FROM golang:1.25.4-alpine3.22 as deploy-agent-builder
+FROM golang:1.27.3-alpine3.23 as deploy-agent-builder
 
 WORKDIR /app
 
@@ -110,7 +110,7 @@ CMD ["./main"]
 
 #-----------------------------------------------
 #ローカル開発環境で利用するホットリロード環境
-FROM golang:1.25 as dev
+FROM golang:1.27 as dev
 
 WORKDIR /app
 
@@ -120,7 +120,7 @@ RUN go install github.com/air-verse/air@latest
 CMD ["air"]
 #-----------------------------------------------
 #ローカル開発環境で利用するホットリロード環境
-FROM golang:1.25 as dev-mcp
+FROM golang:1.27 as dev-mcp
 
 WORKDIR /app
 
@@ -130,7 +130,7 @@ RUN go install github.com/air-verse/air@latest
 CMD ["air"]
 #-----------------------------------------------
 #Agent ローカル開発環境で利用するホットリロード環境
-FROM golang:1.25.4-alpine3.22 as dev-agent
+FROM golang:1.27.3-alpine3.23 as dev-agent
 
 WORKDIR /app
 

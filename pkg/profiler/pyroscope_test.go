@@ -32,3 +32,15 @@ func TestStartPyroscope_ReturnsStopFunctionOnInvalidAddress(t *testing.T) {
 	require.NotNil(t, stop)
 	assert.NotPanics(t, func() { stop() })
 }
+
+func TestStartPyroscope_WithAPIKey(t *testing.T) {
+	cfg := &config.Config{
+		PyroscopeServerAddress: "http://invalid-pyroscope-host-that-does-not-exist:4040",
+		PyroscopeAPIKey:        "test-api-key",
+		Env:                    "test",
+	}
+
+	stop := StartPyroscope(cfg, "test-app")
+	require.NotNil(t, stop)
+	assert.NotPanics(t, func() { stop() })
+}
