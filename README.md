@@ -127,6 +127,12 @@ make run-agent
 
 なお、このプロジェクトは非公式のものであり、株式会社カプコンとは関係ありません。
 
+### データの出典
+
+モンスターハンターワイルズのデータの一部（スキル、アイテム、防具、武器など）は、[MHDB Wilds](https://docs.wilds.mhdb.io) プロジェクトが公開している [LartTyler/mhdb-wilds-data](https://github.com/LartTyler/mhdb-wilds-data)（GPL-3.0）の抽出結果を参照して登録しています。作者の LartTyler 氏および MHDB Wilds の貢献者の皆様に感謝いたします。
+
+これらのデータの著作権は株式会社カプコンに帰属します。このリポジトリには、出典データ（JSON）そのものを含めていません。
+
 **Happy coding!**
 
 ### References

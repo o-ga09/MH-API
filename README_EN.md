@@ -89,6 +89,12 @@ This project uses the Monster Hunter Series™, a trademark and registered trade
 
 This project is unofficial and has nothing to do with Capcom Co Ltd .
 
+### Data Sources
+
+Part of the Monster Hunter Wilds data (skills, items, armor, weapons, etc.) is registered with reference to the extraction results of [LartTyler/mhdb-wilds-data](https://github.com/LartTyler/mhdb-wilds-data) (GPL-3.0), published by the [MHDB Wilds](https://docs.wilds.mhdb.io) project. We thank LartTyler and the MHDB Wilds contributors.
+
+The copyright of this data belongs to Capcom Co., Ltd. This repository does not contain the source data (JSON) itself.
+
 **Happy coding!
 
 ### References
