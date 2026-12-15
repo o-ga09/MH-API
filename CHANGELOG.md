@@ -1,5 +1,35 @@
 # Changelog
 
+## [v1.2.4](https://github.com/o-ga09/MH-API/compare/v1.2.3...v1.2.4) - 2026-12-05
+
+- feat: エージェントメトリクスの追加とメトリクスサーバーの実装 by @o-ga09 in https://github.com/o-ga09/MH-API/pull/235
+- chore(deps): DependaBotのPRをまとめて対応（依存関係の一括更新） by @o-ga09 in https://github.com/o-ga09/MH-API/pull/238
+- feat: DependaBotのPR自動マージワークフローを追加 by @o-ga09 in https://github.com/o-ga09/MH-API/pull/239
+- feat: mh-agentのGeminiトークンメトリクス計測とDependaBot自動マージを追加 by @o-ga09 in https://github.com/o-ga09/MH-API/pull/241
+- feat: DependaBot自動マージ対応とマイグレーションのArgoフック対応 by @o-ga09 in https://github.com/o-ga09/MH-API/pull/242
+- fix: DependaBot以外のPRにチェックが表示される問題を修正 by @o-ga09 in https://github.com/o-ga09/MH-API/pull/243
+- chore(deps): bump the go_modules group across 1 directory with 3 updates by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/240
+- fix: マイグレーションジョブのデプロイメントファイルにイメージタグの置換を追加 🐛 by @o-ga09 in https://github.com/o-ga09/MH-API/pull/244
+- chore(deps): bump github.com/gin-contrib/cors from 1.7.6 to 1.7.7 by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/247
+- chore(deps): bump github.com/modelcontextprotocol/go-sdk from 1.5.0 to 1.6.0 by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/250
+- chore(deps): bump github.com/go-sql-driver/mysql from 1.9.3 to 1.10.0 by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/246
+- chore(deps): bump github.com/grafana/pyroscope-go from 1.2.8 to 1.3.0 by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/251
+- chore(deps): bump go.opentelemetry.io/contrib/instrumentation/github.com/gin-gonic/gin/otelgin from 0.63.0 to 0.68.0 by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/252
+- chore(deps): bump github.com/quic-go/quic-go from 0.59.0 to 0.59.1 in the go_modules group across 1 directory by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/268
+- chore(deps): bump gorm.io/gorm from 1.31.1 to 1.31.2 by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/275
+- chore(deps): bump golang.org/x/net from 0.39.0 to 0.55.0 in /tools in the go_modules group across 1 directory by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/276
+- chore(deps): bump golang.org/x/net from 0.53.0 to 0.55.0 in the go_modules group across 1 directory by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/277
+- chore(deps): bump golang.org/x/crypto from 0.51.0 to 0.52.0 in the go_modules group across 1 directory by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/280
+- chore(deps): bump github.com/grafana/pyroscope-go from 1.3.0 to 1.4.2 by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/303
+- chore(deps): bump github.com/gin-contrib/cors from 1.7.7 to 1.7.8 by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/326
+- chore(deps): bump github.com/modelcontextprotocol/go-sdk from 1.6.0 to 1.8.0 by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/329
+- chore: Go 1.27 に更新し、Dependabot の依存更新と脆弱性の修正を取り込む by @o-ga09 in https://github.com/o-ga09/MH-API/pull/349
+- chore(deps): bump the go_modules group across 1 directory with 2 updates by @dependabot[bot] in https://github.com/o-ga09/MH-API/pull/350
+- feat: 管理画面用のテーブル（audit_log / staging_item / media_asset）を追加 by @o-ga09 in https://github.com/o-ga09/MH-API/pull/348
+- chore: 管理画面用 Read / Write ユーザーの GRANT マイグレーションを外す by @o-ga09 in https://github.com/o-ga09/MH-API/pull/351
+- feat: 管理画面用の抽出ジョブのテーブル(extraction_job)を追加 by @o-ga09 in https://github.com/o-ga09/MH-API/pull/352
+- feat(db): extraction_job にストリーミング抽出の途中状態カラムを追加 by @o-ga09 in https://github.com/o-ga09/MH-API/pull/353
+
 ## [v1.2.3](https://github.com/o-ga09/MH-API/compare/v1.2.2...v1.2.3) - 2026-04-09
 - feat: 検索の汎用性を高める by @o-ga09 in https://github.com/o-ga09/MH-API/pull/223
 - chore: tagでCloudRunにデプロイできるように修正 by @o-ga09 in https://github.com/o-ga09/MH-API/pull/226
